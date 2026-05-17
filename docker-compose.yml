@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: attendance-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/attendanceDB
+      NODE_ENV: production
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: attendance-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

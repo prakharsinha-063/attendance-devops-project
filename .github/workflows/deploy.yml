@@ -1,0 +1,57 @@
+name: CI/CD Attendance App
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run project checks
+        run: npm test
+
+      - name: Build Docker image
+        run: docker build -t attendance-app .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_PROJECT_PATH: ${{ secrets.EC2_PROJECT_PATH }}
+
+    steps:
+      - name: Skip deployment when EC2 secrets are not configured
+        if: env.EC2_HOST == ''
+        run: echo "EC2 secrets are not configured. Build completed without deployment."
+
+      - name: Deploy to AWS EC2
+        if: env.EC2_HOST != ''
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ env.EC2_HOST }}
+          username: ${{ env.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ${{ env.EC2_PROJECT_PATH }}
+            git pull origin main
+            docker compose up -d --build

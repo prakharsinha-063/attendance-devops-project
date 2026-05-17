@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "local-1779003079556",
+    "studentName": "sushant",
+    "rollNumber": "4ni23is014",
+    "date": "2026-05-17",
+    "status": "Absent",
+    "createdAt": "2026-05-17T07:31:19.556Z",
+    "storage": "local-demo"
+  },
+  {
+    "_id": "local-1779003045490",
+    "studentName": "prashant",
+    "rollNumber": "4ni",
+    "date": "2026-05-17",
+    "status": "Present",
+    "createdAt": "2026-05-17T07:30:45.490Z",
+    "storage": "local-demo"
+  },
+  {
+    "_id": "local-1779002262396",
+    "studentName": "Teacher Demo Student",
+    "rollNumber": "999",
+    "date": "2026-05-17",
+    "status": "Present",
+    "createdAt": "2026-05-17T07:17:42.396Z",
+    "storage": "local-demo"
+  },
+  {
+    "_id": "local-sample-1",
+    "studentName": "Rahul Sharma",
+    "rollNumber": "101",
+    "date": "2026-05-17",
+    "status": "Present",
+    "createdAt": "2026-05-17T00:00:00.000Z",
+    "storage": "local-demo"
+  },
+  {
+    "_id": "local-sample-2",
+    "studentName": "Ananya Verma",
+    "rollNumber": "102",
+    "date": "2026-05-17",
+    "status": "Absent",
+    "createdAt": "2026-05-17T00:00:00.000Z",
+    "storage": "local-demo"
+  }
+]

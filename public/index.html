@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Management System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DevOps Mini Project</p>
+        <h1>Student Attendance Management System</h1>
+        <p class="summary">
+          Mark student attendance, store records in MongoDB, and deploy the app with Docker,
+          GitHub Actions, and AWS EC2.
+        </p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Backend API</strong>
+          <p id="apiStatus">Checking server...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <form id="attendanceForm" class="panel">
+        <h2>Mark Attendance</h2>
+
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" name="studentName" placeholder="Enter student name" required>
+
+        <label for="rollNumber">Roll Number</label>
+        <input type="text" id="rollNumber" name="rollNumber" placeholder="Optional">
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="Present">Present</option>
+          <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Submit Attendance</button>
+        <p id="formMessage" class="message"></p>
+      </form>
+
+      <section class="panel records-panel">
+        <div class="records-header">
+          <h2>Admin Records</h2>
+          <button type="button" id="refreshButton" class="secondary">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No.</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTable">
+              <tr>
+                <td colspan="4">Loading records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
